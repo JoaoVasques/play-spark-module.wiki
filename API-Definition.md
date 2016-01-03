@@ -131,3 +131,12 @@ api.stopContext().onComplete {
 ```
 
 # Job API
+
+#### StartJob
+
+```scala
+  @implicitNotFound(msg = "Cannot find implicit timeout")
+  def startJob(job: SparkJob, contextId: String)(implicit timeout: Timeout): Future[SparkJobResult]
+```
+
+#### StartSyncJob
