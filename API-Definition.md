@@ -60,6 +60,29 @@ api.startContext(contextId).onComplete {
 ```
 
 #### GetContextsConfig
+
+```scala
+ @implicitNotFound(msg = "Cannot find implicit timeout")
+  def getContextsConfig()(implicit timeout: Timeout): Future[List[SparkConf]]
+```
+
+This method returns a list containing all spark configurations.
+
+Example:
+
+```scala
+val api: PlaySparkApi = //injected via Guice
+val contextId = ... //returned from saveSparkContext
+
+implicit val timeout = Timeout(5 seconds)
+
+api. getContextsConfig().onComplete {
+   case Success(config) => ...
+   case Failure(ex) => ...
+}
+
+```
+
 #### DeleteContext
 #### StopContext
 
