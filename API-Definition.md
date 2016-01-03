@@ -139,4 +139,57 @@ api.stopContext().onComplete {
   def startJob(job: SparkJob, contextId: String)(implicit timeout: Timeout): Future[SparkJobResult]
 ```
 
+Starts an asynchronous job with the specified timeout. Do to the nature of the job you might want to pass the timeout curried. The job passed as argument must extend the trait `SparkJob`
+
+Example:
+
+```scala
+
+private class LongPiJob extends SparkJob {
+  private val rand = new Random(now)
+
+  override def runJob(sc: SparkContext): Any = {
+     ...
+  }
+  .....
+}
+
+....
+val api: PlaySparkApi = //injected via Guice
+
+val timeout = Timeout(60 seconds)
+val job = new LongPiJob()
+val futureResult: Future[SparkJobResult] = api.startJob(job, "contextId")(timeout)
+
+```
+
 #### StartSyncJob
+
+```scala
+  @implicitNotFound(msg = "Cannot find implicit timeout duration")
+  def startSyncJob(job: SparkJob, contextId: String)(implicit timeout: Timeout): SparkJobResult
+```
+
+Starts a synchronous job with the specified timeout.
+
+Example:
+
+```scala
+
+private class LongPiJob extends SparkJob {
+  private val rand = new Random(now)
+
+  override def runJob(sc: SparkContext): Any = {
+     ...
+  }
+  .....
+}
+
+....
+val api: PlaySparkApi = //injected via Guice
+
+val timeout = Timeout(60 seconds)
+val job = new LongPiJob()
+val futureResult: Future[SparkJobResult] = api.startSyncJob(job, "contextId")(timeout)
+
+```
