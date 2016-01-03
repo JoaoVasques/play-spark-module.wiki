@@ -35,6 +35,30 @@ api.saveSparkContext(conf).onComplete {
 ```
 
 #### StartContext
+
+
+```scala
+@implicitNotFound(msg = "Cannot find implicit timeout") 
+  def startContext(contextId: String)(implicit timeout: Timeout): Future[Try[Unit]]
+```
+
+This method starts a Spark Context using the configurations' id that was returned from *saveSparkContext*. Since you cannot run two Spark Contexts on the same JVM. Each call to *startContext* stops the current context and initialises a new one. 
+
+Example:
+
+```scala
+val api: PlaySparkApi = //injected via Guice
+val contextId = ... //returned from saveSparkContext
+
+implicit val timeout = Timeout(5 seconds)
+
+api.startContext(contextId).onComplete {
+   case Success() => ...
+   case Failure(ex) => ...
+}
+
+```
+
 #### GetContextsConfig
 #### DeleteContext
 #### StopContext
