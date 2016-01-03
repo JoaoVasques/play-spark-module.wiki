@@ -36,7 +36,6 @@ api.saveSparkContext(conf).onComplete {
 
 #### StartContext
 
-
 ```scala
 @implicitNotFound(msg = "Cannot find implicit timeout") 
   def startContext(contextId: String)(implicit timeout: Timeout): Future[Try[Unit]]
@@ -76,7 +75,7 @@ val contextId = ... //returned from saveSparkContext
 
 implicit val timeout = Timeout(5 seconds)
 
-api. getContextsConfig().onComplete {
+api.getContextsConfig().onComplete {
    case Success(config) => ...
    case Failure(ex) => ...
 }
@@ -84,7 +83,51 @@ api. getContextsConfig().onComplete {
 ```
 
 #### DeleteContext
+
+```scala
+@implicitNotFound(msg = "Cannot find implicit timeout") 
+ def deleteContext(contextId: String)(implicit timeout: Timeout): Future[Try[Unit]]
+```
+
+This method deletes a spark context from Play-Spark module persistence actor. It also stops it if it's currently running.
+
+Example:
+
+```scala
+val api: PlaySparkApi = //injected via Guice
+val contextId = ... //returned from saveSparkContext
+
+implicit val timeout = Timeout(5 seconds)
+
+api.deleteContext(contextId).onComplete {
+   case Success() => ...
+   case Failure(ex) => ...
+}
+
+```
+
 #### StopContext
 
+```scala
+@implicitNotFound(msg = "Cannot find implicit timeout") 
+  def stopContext()(implicit timeout: Timeout): Future[Try[Unit]]
+```
+
+This method stops the spark context that is currently running.
+
+Example:
+
+```scala
+val api: PlaySparkApi = //injected via Guice
+val contextId = ... //returned from saveSparkContext
+
+implicit val timeout = Timeout(5 seconds)
+
+api.stopContext().onComplete {
+   case Success() => ...
+   case Failure(ex) => ...
+}
+
+```
 
 # Job API
